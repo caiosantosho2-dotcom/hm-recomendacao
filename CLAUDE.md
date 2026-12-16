@@ -16,7 +16,10 @@ Projeto de portfólio sobre a base H&M Personalized Fashion Recommendations (Kag
   - catálogo `hm`;
   - Volume `hm.bronze.raw` com os 3 CSVs (articles, customers, transactions);
   - tabelas Delta `hm.bronze.articles`, `hm.bronze.customers`, `hm.bronze.transactions`, **todas as colunas como texto**.
-- Próximo passo: fase 0.5 de exploração (integridade em `sql/02_exploracao_integridade.sql`, faltantes da idade, escala do preço) e depois a silver.
+- Fase 0.5 (exploração) em andamento: `sql/perfil/articles.sql` escrito, ainda não rodado. Amostra por cliente aprovada (decisão nº 7); critério do teste de estabilidade ainda não aprovado.
+- MCP `system-ai-dbsql` ligado ao Claude Code (decisão nº 8): o Claude pode rodar SQL no warehouse do Databricks.
+- Bloco 0 do `articles.sql` (inventário via `information_schema`) já rodou pelo MCP: 46 colunas, nomes conferidos; as 3 tabelas têm `_rescued_data`.
+- Skills perfil, limpeza, lakehouse, metricas, analise e validar ganharam o modo Databricks (decisão nº 5). Ao usá-las aqui, ler o `referencias/modo_databricks.md` de cada uma.
 - Decisões em aberto na spec (seção 11): semanas de histórico nas fontes C2–C5 e número de candidatas por cliente; quais métricas do Dunnhumby fazem sentido em moda.
 
 ## Estrutura
@@ -31,3 +34,4 @@ Projeto de portfólio sobre a base H&M Personalized Fashion Recommendations (Kag
 - Testes só no final de cada fase.
 - Não usar Playwright.
 - Toda decisão estatística ou de modelagem: apresentar opções e riscos e **esperar a escolha do Caio**. Decisão tomada vai para `docs/decisoes.md`.
+- **MCP dbsql (Databricks):** só `SELECT`, `DESCRIBE` e `SHOW`, e só SQL que está em arquivo do repositório (ex.: `sql/perfil/`). Qualquer escrita (`CREATE`, `INSERT`, `ALTER`, `DROP`...) exige mostrar o SQL ao Caio e esperar um "sim" por comando. Resultados só agregados: nunca trazer linhas individuais de cliente para a conversa.
