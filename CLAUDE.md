@@ -1,0 +1,33 @@
+# hm-recomendacao — regras do projeto
+
+## Objetivo
+Projeto de portfólio sobre a base H&M Personalized Fashion Recommendations (Kaggle), no **Databricks Free Edition**. Detalhes em [docs/spec_hm_recomendacao.md](docs/spec_hm_recomendacao.md) (v0.2).
+
+- **Pergunta principal:** para cada cliente, quais 12 peças ele vai comprar nos 7 dias seguintes ao fim da base (MAP@12, como na competição).
+- **Versão de negócio:** quanto a mais acertamos com uma lista própria de 12 peças por cliente, em vez das 12 mais vendidas da semana.
+- **Como:** recomendação em duas etapas. Foco na **geração de candidatos** (fontes C0–C5: populares, populares por faixa etária, recompra, outra cor da mesma peça, "quem comprou X levou Y", populares nas seções do cliente). Depois vem a ordenação: O0 por regra simples, O1 LightGBM LambdaRank só depois do O0 medido, e O2 CatBoost, que é opcional.
+- **Avaliação:** divisão no tempo, nunca aleatória. Teste = última semana (16–22/09/2020), validação = semana anterior, mais 4 semanas de teste no passado. Métricas: MAP@12, taxa de acerto, cobertura das candidatas, com IC por bootstrap por cliente e separação novo/recorrente e canal. Sem vazamento: nada da semana avaliada entra na lista.
+- **Painel de varejo** (estilo do projeto Dunnhumby, HTML + ECharts, GitHub Pages): visão geral contra o ano anterior, sortimento, preço e remarcação, recomendação e metodologia, mais uma página para o gestor.
+- **Plataforma:** catálogo `hm` (bronze/silver/gold), Volume `hm.bronze.raw`, PySpark/SQL, MLflow para cada regra e modelo, Jobs. Só serverless e warehouse 2X-Small: amostra na exploração, base inteira só no fim.
+- **Fora do escopo:** imagens, redes neurais, chat com os dados, envio ao Kaggle.
+
+## Estado atual
+- Fase 0 (setup) e Fase 1 (bronze) feitas no navegador do Databricks:
+  - catálogo `hm`;
+  - Volume `hm.bronze.raw` com os 3 CSVs (articles, customers, transactions);
+  - tabelas Delta `hm.bronze.articles`, `hm.bronze.customers`, `hm.bronze.transactions`, **todas as colunas como texto**.
+- Próximo passo: fase 0.5 de exploração (integridade em `sql/02_exploracao_integridade.sql`, faltantes da idade, escala do preço) e depois a silver.
+- Decisões em aberto na spec (seção 11): semanas de histórico nas fontes C2–C5 e número de candidatas por cliente; quais métricas do Dunnhumby fazem sentido em moda.
+
+## Estrutura
+- `docs/` — spec e `decisoes.md` (toda decisão tomada vai lá).
+- `sql/` — scripts SQL das fases (00_setup, 01_bronze, 02_exploracao_integridade, ...).
+- `notebooks/00_exploracao` … `notebooks/04_recomendacao` — notebooks de cada fase.
+
+## Regras
+- Nunca ler, imprimir ou copiar tokens, `.env`, `kaggle.json` ou credenciais.
+- Nunca versionar dados (csv, zip, parquet) nem segredos.
+- Nunca fazer `git push` sem o Caio pedir.
+- Testes só no final de cada fase.
+- Não usar Playwright.
+- Toda decisão estatística ou de modelagem: apresentar opções e riscos e **esperar a escolha do Caio**. Decisão tomada vai para `docs/decisoes.md`.

@@ -1,0 +1,23 @@
+# Ambiente Python
+venv/
+.venv/
+__pycache__/
+
+# Segredos e credenciais
+.env
+.env.*
+kaggle.json
+.databricks/
+.databrickscfg
+# .mcp.json pode conter tokens: bloqueado em qualquer pasta
+.mcp.json
+**/.mcp.json
+secrets.toml
+
+# Dados (nunca versionar)
+*.csv
+*.zip
+*.parquet
+
+# Notebooks: checkpoints locais
+.ipynb_checkpoints/
