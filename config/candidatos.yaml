@@ -1,0 +1,20 @@
+# Parâmetros da fase 4 (candidatas e ordem O0). Decisões nº 20, 21, 23 a 26.
+# Cada SQL de sql/gold/ repete estes valores num CTE `params`; mudou aqui, mude lá.
+candidatos:
+  data_fim: 2020-09-22
+  semanas_avaliadas: [0, 1, 2, 3, 4, 5]   # 0 = teste final; 1 = validação; 2–5 = teste no passado
+  semana_validacao: 1
+  semente_amostra: s1
+  milesimos_amostra: 100                   # desenvolvimento na amostra; rodada final com 1000 (base inteira)
+  c2_semanas: 26                           # recompra
+  c3_semanas: 12                           # outra cor do mesmo modelo
+  c4_parceiros: 10                         # parceiros por peça
+  c4_semanas_pares: 4                      # pares do mesmo cliente-dia
+  c4_semanas_cliente: 4                    # peças recentes do cliente que puxam parceiros
+  c1_k: 50                                 # mais vendidas da faixa etária
+  faixas_idade: [16, 25, 35, 45, 55]       # 16–24, 25–34, 35–44, 45–54, 55+; sem idade = lista geral
+  tamanho_lista: 12                        # MAP@12
+  novo_semanas: 26                         # cliente novo = sem compra nas 26 semanas antes (decisão nº 24)
+avaliacao:
+  replicas_bootstrap: 200
+  semente_bootstrap: b
