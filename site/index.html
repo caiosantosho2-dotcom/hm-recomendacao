@@ -128,7 +128,7 @@
       </article>
       <article class="painel col-6">
         <h2 class="painel__titulo">Seis semanas de teste</h2>
-        <p class="painel__subtitulo">MAP@12 por semana. Semana 0 = teste final; 1 = validação (o O1 não é avaliado nela); 2 a 5 = teste no passado.</p>
+        <p class="painel__subtitulo">MAP@12 por semana. Semana 0 = teste final; 1 = validação (a O1h não é avaliada nela); 2 a 5 = teste no passado.</p>
         <div class="painel__grafico" id="g-semanas" role="img" aria-label="MAP@12 por semana"></div>
       </article>
       <article class="painel col-6">
@@ -146,7 +146,7 @@
       </article>
       <article class="painel col-6">
         <h2 class="painel__titulo">Para quem a lista própria funciona</h2>
-        <p class="painel__subtitulo">MAP@12 na semana 0 por tipo de cliente e canal da compra: modelo (O1), lista própria (O0a) e 12 mais vendidas (C0).</p>
+        <p class="painel__subtitulo">MAP@12 na semana 0 por tipo de cliente e canal da compra: lista final (O1h), lista própria (O0a) e 12 mais vendidas (C0).</p>
         <div class="painel__grafico" id="g-cortes" role="img" aria-label="MAP@12 por tipo de cliente e canal"></div>
       </article>
     </section>
@@ -170,7 +170,7 @@
         </table>
         <h2>Recomendação</h2>
         <p>Para cada cliente, 12 peças. Candidatas de 5 fontes, todas construídas só com dados anteriores à semana avaliada: recompra (C2, 26 semanas), outra cor da mesma peça (C3), "quem comprou X levou Y" (C4), mais vendidas da faixa etária (C1) e as 12 mais vendidas da semana anterior (C0, a régua). A lista própria (O0a) junta as fontes nessa ordem: C2, C3, C4, C1. A ordem foi escolhida na semana de validação, numa amostra de 10% dos clientes, e medida uma vez na base inteira em 6 semanas.</p>
-        <p>O modelo O1 (LightGBM LambdaRank) reordena as mesmas candidatas com 29 variáveis calculadas só com o passado (há quanto tempo o cliente comprou a peça, vendas recentes da peça, idade da peça, onde o cliente costuma comprar). Para cada semana de teste, um modelo treinado nas 3 semanas anteriores, numa amostra de 10% dos clientes; parâmetros escolhidos uma vez na semana de validação.</p>
+        <p>O modelo O1 (LightGBM LambdaRank) reordena as mesmas candidatas com 29 variáveis calculadas só com o passado (há quanto tempo o cliente comprou a peça, vendas recentes da peça, idade da peça, onde o cliente costuma comprar). Para cada semana de teste, um modelo treinado nas 3 semanas anteriores, numa amostra de 10% dos clientes; parâmetros escolhidos uma vez na semana de validação. Como o O1 perdia da regra com clientes novos (sem compra nas 26 semanas anteriores), a lista final O1h usa o modelo para recorrentes e a O0a para novos; a troca foi decidida na semana de validação, antes de olhar o teste, e acrescenta pouco (+0,8% de MAP@12 nas semanas 2–5).</p>
         <p>Métrica: MAP@12, como na competição, e taxa de acerto (cliente com pelo menos 1 peça certa entre as 12). Margem de erro por bootstrap por cliente (200 réplicas), com correção de Holm para as 12 comparações.</p>
         <h2>O que ficou de fora e por quê</h2>
         <ul>
@@ -184,7 +184,7 @@
           <li>Associação, não causa: o painel mostra o que aconteceu; o efeito de mandar a lista a clientes só se mede com grupo de controle.</li>
           <li>Peças que já vendiam no início da base têm o preço cheio medido no meio da vida.</li>
           <li>A queda de Baby/Children (−62% contra o ano anterior) não foi investigada.</li>
-          <li>O modelo O1 piora a lista dos clientes novos (−15% de MAP@12 nas semanas 2–5): o ganho dele vem todo dos recorrentes.</li>
+          <li>O modelo O1 piora a lista dos clientes novos (−15% de MAP@12 nas semanas 2–5); a lista final devolve a eles a regra O0a, e o ganho vem todo dos recorrentes.</li>
         </ul>
         <p class="nota" id="manifest-nota">Dados exportados em: carregando…</p>
       </article>

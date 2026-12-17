@@ -3,7 +3,8 @@
 -- Períodos: 'semana 0' (teste final) e 'semanas 2-5' (teste no passado, cliente = unidade, semanas somadas).
 -- Comparações (família para Holm, por período): O0a − C0 (MAP e acerto; total, novo, recorrente),
 -- C1 − C0 (MAP), O0a − C2 (MAP: a união acrescenta algo à recompra sozinha?);
--- fase 6: O1 − O0a (MAP: total, novo, recorrente; acerto), ganho relativo sobre a O0a.
+-- fase 6: O1 − O0a (MAP: total, novo, recorrente; acerto), ganho relativo sobre a O0a;
+-- O1h − O0a e O1h − O1 (MAP total; decisão nº 45), ganho relativo sobre a O0a e o O1.
 -- p bootstrap = 2 × min(fração de réplicas ≤ 0, fração ≥ 0); 200 réplicas → p mínimo informável < 0,005.
 -- GRAVA (autorizado para a fase 4 em 17/12/2026).
 -- =====================================================================
@@ -13,7 +14,7 @@ base AS (
   SELECT CASE WHEN semana = 0 THEN 'semana 0' ELSE 'semanas 2-5' END AS periodo,
          customer_id, tipo_cliente, lista, ap12, acertou
   FROM hm.gold.ap_cliente
-  WHERE escopo = 'base' AND semana IN (0, 2, 3, 4, 5) AND lista IN ('C0', 'C1', 'C2', 'O0a', 'O1')
+  WHERE escopo = 'base' AND semana IN (0, 2, 3, 4, 5) AND lista IN ('C0', 'C1', 'C2', 'O0a', 'O1', 'O1h')
 ),
 com_corte AS (
   SELECT *, 'total' AS corte FROM base UNION ALL SELECT *, tipo_cliente FROM base
@@ -27,6 +28,7 @@ por_cliente AS (
          sum(CASE WHEN lista = 'C2'  THEN ap12 END) AS ap_c2,
          sum(CASE WHEN lista = 'O0a' THEN ap12 END) AS ap_o0,
          sum(CASE WHEN lista = 'O1'  THEN ap12 END) AS ap_o1,
+         sum(CASE WHEN lista = 'O1h' THEN ap12 END) AS ap_o1h,
          sum(CASE WHEN lista = 'C0'  THEN acertou END) AS ac_c0,
          sum(CASE WHEN lista = 'O0a' THEN acertou END) AS ac_o0,
          sum(CASE WHEN lista = 'O1'  THEN acertou END) AS ac_o1
@@ -37,7 +39,7 @@ comparacoes AS (
     ('O0a − C0', 'map12',  'total'), ('O0a − C0', 'map12', 'novo'), ('O0a − C0', 'map12', 'recorrente'),
     ('O0a − C0', 'acerto', 'total'), ('C1 − C0', 'map12', 'total'), ('O0a − C2', 'map12', 'total'),
     ('O1 − O0a', 'map12', 'total'), ('O1 − O0a', 'map12', 'novo'), ('O1 − O0a', 'map12', 'recorrente'),
-    ('O1 − O0a', 'acerto', 'total')
+    ('O1 − O0a', 'acerto', 'total'), ('O1h − O0a', 'map12', 'total'), ('O1h − O1', 'map12', 'total')
     AS t(comparacao, metrica, corte)
 ),
 valores AS (
@@ -47,8 +49,11 @@ valores AS (
               WHEN k.comparacao = 'C1 − C0' THEN p.ap_c1 - p.ap_c0
               WHEN k.comparacao = 'O0a − C2' THEN p.ap_o0 - p.ap_c2
               WHEN k.comparacao = 'O1 − O0a' AND k.metrica = 'map12'  THEN p.ap_o1 - p.ap_o0
-              WHEN k.comparacao = 'O1 − O0a' AND k.metrica = 'acerto' THEN 100 * (p.ac_o1 - p.ac_o0) END AS dif,
-         CASE WHEN k.comparacao = 'O1 − O0a' AND k.metrica = 'map12' THEN p.ap_o0
+              WHEN k.comparacao = 'O1 − O0a' AND k.metrica = 'acerto' THEN 100 * (p.ac_o1 - p.ac_o0)
+              WHEN k.comparacao = 'O1h − O0a' THEN p.ap_o1h - p.ap_o0
+              WHEN k.comparacao = 'O1h − O1' THEN p.ap_o1h - p.ap_o1 END AS dif,
+         CASE WHEN k.comparacao = 'O1h − O1' THEN p.ap_o1
+              WHEN k.comparacao IN ('O1 − O0a', 'O1h − O0a') AND k.metrica = 'map12' THEN p.ap_o0
               WHEN k.comparacao = 'O1 − O0a' THEN 100 * p.ac_o0
               WHEN k.metrica = 'map12' THEN p.ap_c0 ELSE 100 * p.ac_c0 END AS ref
   FROM por_cliente p JOIN comparacoes k ON k.corte = p.corte

@@ -18,3 +18,9 @@ o1:
   semanas_treino: 3               # treina em w+1 .. w+3 para testar w
   amostra_treino: {semente: s1, milesimos: 100}
   features_base_inteira: [0, 2, 3, 4, 5]   # demais semanas só na amostra
+  hibrido:                         # decisão nº 45: lista final O1h
+    lista: O1h
+    novo: sem compra nas 26 semanas antes da semana (cli_dias_26s vazio)   # mesma janela da decisão nº 24
+    lista_novos: O0a
+    lista_recorrentes: O1
+    escolha: {semana: 1, amostra: s1, criterio: "MAP@12 O1h > O1"}
