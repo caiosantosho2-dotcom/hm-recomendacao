@@ -1,0 +1,16 @@
+# Parâmetros da exploração das fontes de candidatas (decisões nº 17 a 19).
+# Cada SQL de sql/exploracao/ repete estes valores num CTE `params`; mudou aqui, mude lá.
+exploracao:
+  data_fim: 2020-09-22            # último dia da base; semana 0 = 16 a 22/09/2020
+  semana_ref_min: 6               # semanas de referência: 6 a 13 (0 a 5 lacradas)
+  semana_ref_max: 13
+  semente: s1                     # amostra por cliente (decisão nº 10)
+  milesimos_amostra: 100          # 100/1000 = 10% dos clientes
+  janelas_historico: [1, 2, 3, 4, 6, 8, 12, 26, 52]   # N semanas antes da semana de referência
+  k_populares: [12, 50, 100, 200, 500]
+  janelas_popularidade: [1, 2, 4]
+  faixas_idade:
+    A: [16, 25, 35, 45, 55]       # cortes inferiores: 16–24, 25–34, 35–44, 45–54, 55+
+    B: [16, 22, 26, 31, 41, 51]   # 16–21, 22–25, 26–30, 31–40, 41–50, 51+
+  parceiros_c4: [10, 20]          # top parceiros por peça
+  janelas_pares_c4: [4, 8]
