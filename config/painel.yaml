@@ -1,0 +1,14 @@
+# Parâmetros da fase 3 (gold do painel). Decisões nº 28 a 35.
+# Cada SQL de sql/gold/metrics/ repete estes valores num CTE `params`; mudou aqui, mude lá.
+painel:
+  data_fim: 2020-09-22
+  ultima_semana_completa: 103          # semana 104 (20–25/09/2018) tem só 6 dias: fica fora
+  semanas_ano_anterior: 52             # mesma semana do ano anterior = semana + 52
+  periodos_semanas: [4, 13, 26, 52]    # cartões "últimas N semanas"
+  preco_ref_dias: 28                   # preço cheio = mediana nas 4 primeiras semanas de venda da peça
+  limiar_abaixo: 0.90                  # abaixo do preço cheio = preço <= 90% da referência
+  ciclo_folga_dias: 56                 # ciclo de vida: só peças com 1ª venda após as 8 primeiras semanas da base
+  ciclo_semanas_vida: 26               # curva de 26 semanas de vida, todas observadas
+  novo_dias: 182                       # cliente novo = sem compra nos 182 dias (26 semanas) antes (decisão nº 24)
+  recompra_dias: 56                    # recompra = nova compra em até 8 semanas
+  data_inicio_base: 2018-09-20
