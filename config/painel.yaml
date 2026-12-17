@@ -12,3 +12,19 @@ painel:
   novo_dias: 182                       # cliente novo = sem compra nos 182 dias (26 semanas) antes (decisão nº 24)
   recompra_dias: 56                    # recompra = nova compra em até 8 semanas
   data_inicio_base: 2018-09-20
+
+# Exportação dos JSON do painel (fase 5, decisões nº 36 e 37). Um SQL por arquivo em sql/gold/export/,
+# um contrato por arquivo em contracts/. `grao` = colunas que identificam uma linha (sem repetição).
+# Login: o do Databricks CLI, pelo perfil na variável DATABRICKS_CONFIG_PROFILE (nada de token aqui).
+exportacao:
+  pasta: site/data
+  arquivos:
+    periodos: [periodo]
+    kpis: [periodo, canal]
+    vendas_semana: [semana, canal]
+    mix: [periodo, canal, dimensao, item]
+    preco_semana: [semana, canal, dimensao, item]
+    ciclo_vida: [semana_vida, dimensao, item]
+    clientes: [mes, tipo_cliente]
+    recomendacao: [semana, lista, corte]
+    recomendacao_ic: [periodo, comparacao, metrica, corte]

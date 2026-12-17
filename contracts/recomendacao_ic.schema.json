@@ -1,0 +1,75 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "hm-recomendacao/recomendacao_ic.schema.json",
+  "title": "recomendacao_ic.json do painel",
+  "x-versao": "1.0.0",
+  "type": "array",
+  "minItems": 1,
+  "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+      "periodo",
+      "comparacao",
+      "metrica",
+      "corte",
+      "clientes",
+      "clientes_semana",
+      "diferenca",
+      "ic_inf",
+      "ic_sup",
+      "ganho_relativo_pct",
+      "p_boot",
+      "p_holm"
+    ],
+    "properties": {
+      "periodo": {
+        "type": "string",
+        "minLength": 1
+      },
+      "comparacao": {
+        "type": "string",
+        "minLength": 1
+      },
+      "metrica": {
+        "type": "string",
+        "minLength": 1
+      },
+      "corte": {
+        "type": "string",
+        "minLength": 1
+      },
+      "clientes": {
+        "type": "integer"
+      },
+      "clientes_semana": {
+        "type": "integer"
+      },
+      "diferenca": {
+        "type": "number"
+      },
+      "ic_inf": {
+        "type": "number"
+      },
+      "ic_sup": {
+        "type": "number"
+      },
+      "ganho_relativo_pct": {
+        "type": [
+          "number",
+          "null"
+        ]
+      },
+      "p_boot": {
+        "type": "number",
+        "minimum": 0,
+        "maximum": 1
+      },
+      "p_holm": {
+        "type": "number",
+        "minimum": 0,
+        "maximum": 1
+      }
+    }
+  }
+}

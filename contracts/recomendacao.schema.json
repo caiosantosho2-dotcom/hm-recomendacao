@@ -1,0 +1,52 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "hm-recomendacao/recomendacao.schema.json",
+  "title": "recomendacao.json do painel",
+  "x-versao": "1.0.0",
+  "type": "array",
+  "minItems": 1,
+  "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+      "semana",
+      "lista",
+      "corte",
+      "clientes",
+      "map12",
+      "taxa_acerto",
+      "cobertura"
+    ],
+    "properties": {
+      "semana": {
+        "type": "integer"
+      },
+      "lista": {
+        "type": "string",
+        "minLength": 1
+      },
+      "corte": {
+        "type": "string",
+        "minLength": 1
+      },
+      "clientes": {
+        "type": "integer"
+      },
+      "map12": {
+        "type": "number",
+        "minimum": 0,
+        "maximum": 1
+      },
+      "taxa_acerto": {
+        "type": "number",
+        "minimum": 0,
+        "maximum": 100
+      },
+      "cobertura": {
+        "type": "number",
+        "minimum": 0,
+        "maximum": 100
+      }
+    }
+  }
+}

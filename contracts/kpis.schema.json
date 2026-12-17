@@ -1,0 +1,145 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "hm-recomendacao/kpis.schema.json",
+  "title": "kpis.json do painel",
+  "x-versao": "1.0.0",
+  "type": "array",
+  "minItems": 1,
+  "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+      "periodo",
+      "canal",
+      "valor",
+      "pecas",
+      "clientes",
+      "cestas",
+      "ticket",
+      "pecas_por_cesta",
+      "pecas_por_cliente",
+      "cestas_por_cliente",
+      "valor_aa",
+      "pecas_aa",
+      "clientes_aa",
+      "cestas_aa",
+      "ticket_aa",
+      "pecas_por_cliente_aa",
+      "var_valor_aa",
+      "var_pecas_aa",
+      "var_clientes_aa",
+      "var_cestas_aa",
+      "var_ticket_aa",
+      "part_valor_canal"
+    ],
+    "properties": {
+      "periodo": {
+        "type": "string",
+        "minLength": 1
+      },
+      "canal": {
+        "type": "string",
+        "enum": [
+          "todos",
+          "canal 1",
+          "canal 2"
+        ]
+      },
+      "valor": {
+        "type": "integer"
+      },
+      "pecas": {
+        "type": "integer"
+      },
+      "clientes": {
+        "type": "integer"
+      },
+      "cestas": {
+        "type": "integer"
+      },
+      "ticket": {
+        "type": "number"
+      },
+      "pecas_por_cesta": {
+        "type": "number"
+      },
+      "pecas_por_cliente": {
+        "type": "number"
+      },
+      "cestas_por_cliente": {
+        "type": "number"
+      },
+      "valor_aa": {
+        "type": [
+          "integer",
+          "null"
+        ]
+      },
+      "pecas_aa": {
+        "type": [
+          "integer",
+          "null"
+        ]
+      },
+      "clientes_aa": {
+        "type": [
+          "integer",
+          "null"
+        ]
+      },
+      "cestas_aa": {
+        "type": [
+          "integer",
+          "null"
+        ]
+      },
+      "ticket_aa": {
+        "type": [
+          "number",
+          "null"
+        ]
+      },
+      "pecas_por_cliente_aa": {
+        "type": [
+          "number",
+          "null"
+        ]
+      },
+      "var_valor_aa": {
+        "type": [
+          "number",
+          "null"
+        ]
+      },
+      "var_pecas_aa": {
+        "type": [
+          "number",
+          "null"
+        ]
+      },
+      "var_clientes_aa": {
+        "type": [
+          "number",
+          "null"
+        ]
+      },
+      "var_cestas_aa": {
+        "type": [
+          "number",
+          "null"
+        ]
+      },
+      "var_ticket_aa": {
+        "type": [
+          "number",
+          "null"
+        ]
+      },
+      "part_valor_canal": {
+        "type": "number",
+        "minimum": 0,
+        "maximum": 1
+      }
+    }
+  }
+}

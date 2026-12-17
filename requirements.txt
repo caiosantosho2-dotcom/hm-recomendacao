@@ -1,0 +1,4 @@
+# Dependências da exportação do painel (fase 5), versões travadas.
+databricks-sdk==0.178.0
+jsonschema==4.26.0
+PyYAML==6.0.5

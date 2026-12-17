@@ -1,0 +1,45 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "hm-recomendacao/periodos.schema.json",
+  "title": "periodos.json do painel",
+  "x-versao": "1.0.0",
+  "type": "array",
+  "minItems": 1,
+  "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+      "periodo",
+      "semanas",
+      "data_ini",
+      "data_fim",
+      "data_ini_aa",
+      "data_fim_aa"
+    ],
+    "properties": {
+      "periodo": {
+        "type": "string",
+        "minLength": 1
+      },
+      "semanas": {
+        "type": "integer"
+      },
+      "data_ini": {
+        "type": "string",
+        "minLength": 1
+      },
+      "data_fim": {
+        "type": "string",
+        "minLength": 1
+      },
+      "data_ini_aa": {
+        "type": "string",
+        "minLength": 1
+      },
+      "data_fim_aa": {
+        "type": "string",
+        "minLength": 1
+      }
+    }
+  }
+}

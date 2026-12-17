@@ -21,3 +21,7 @@ secrets.toml
 
 # Notebooks: checkpoints locais
 .ipynb_checkpoints/
+
+# Pastas temporárias da exportação do painel
+site/data.tmp/
+site/data.old/

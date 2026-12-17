@@ -1,0 +1,61 @@
+{
+  "gerado_em": "2026-12-17T15:39:17Z",
+  "commit": "cbe28ae",
+  "versao_contrato": "1.0.0",
+  "arquivos": {
+    "periodos": {
+      "linhas": 4,
+      "bytes": 563,
+      "fonte": "hm.gold.dim_periodo",
+      "versao_delta": 0
+    },
+    "kpis": {
+      "linhas": 12,
+      "bytes": 5740,
+      "fonte": "hm.gold.kpi_periodo",
+      "versao_delta": 0
+    },
+    "vendas_semana": {
+      "linhas": 307,
+      "bytes": 87260,
+      "fonte": "hm.gold.vendas_semana",
+      "versao_delta": 1
+    },
+    "mix": {
+      "linhas": 1032,
+      "bytes": 255362,
+      "fonte": "hm.gold.mix_departamento",
+      "versao_delta": 1
+    },
+    "preco_semana": {
+      "linhas": 4025,
+      "bytes": 780615,
+      "fonte": "hm.gold.preco_relativo",
+      "versao_delta": 0
+    },
+    "ciclo_vida": {
+      "linhas": 156,
+      "bytes": 42342,
+      "fonte": "hm.gold.ciclo_vida_peca",
+      "versao_delta": 0
+    },
+    "clientes": {
+      "linhas": 51,
+      "bytes": 6993,
+      "fonte": "hm.gold.clientes_novos_recompra",
+      "versao_delta": 1
+    },
+    "recomendacao": {
+      "linhas": 252,
+      "bytes": 29448,
+      "fonte": "hm.gold.avaliacao",
+      "versao_delta": 4
+    },
+    "recomendacao_ic": {
+      "linhas": 12,
+      "bytes": 2799,
+      "fonte": "hm.gold.avaliacao_ic",
+      "versao_delta": 0
+    }
+  }
+}

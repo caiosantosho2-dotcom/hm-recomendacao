@@ -1,0 +1,85 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "hm-recomendacao/mix.schema.json",
+  "title": "mix.json do painel",
+  "x-versao": "1.0.0",
+  "type": "array",
+  "minItems": 1,
+  "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+      "periodo",
+      "canal",
+      "dimensao",
+      "item",
+      "posicao",
+      "valor",
+      "pecas",
+      "artigos_vendidos",
+      "part_valor",
+      "part_valor_aa",
+      "var_valor_aa",
+      "dif_part_valor_aa"
+    ],
+    "properties": {
+      "periodo": {
+        "type": "string",
+        "minLength": 1
+      },
+      "canal": {
+        "type": "string",
+        "enum": [
+          "todos",
+          "canal 1",
+          "canal 2"
+        ]
+      },
+      "dimensao": {
+        "type": "string",
+        "minLength": 1
+      },
+      "item": {
+        "type": "string",
+        "minLength": 1
+      },
+      "posicao": {
+        "type": "integer"
+      },
+      "valor": {
+        "type": "integer"
+      },
+      "pecas": {
+        "type": "integer"
+      },
+      "artigos_vendidos": {
+        "type": "integer"
+      },
+      "part_valor": {
+        "type": "number",
+        "minimum": 0,
+        "maximum": 1
+      },
+      "part_valor_aa": {
+        "type": [
+          "number",
+          "null"
+        ],
+        "minimum": 0,
+        "maximum": 1
+      },
+      "var_valor_aa": {
+        "type": [
+          "number",
+          "null"
+        ]
+      },
+      "dif_part_valor_aa": {
+        "type": [
+          "number",
+          "null"
+        ]
+      }
+    }
+  }
+}

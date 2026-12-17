@@ -1,0 +1,98 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "hm-recomendacao/vendas_semana.schema.json",
+  "title": "vendas_semana.json do painel",
+  "x-versao": "1.0.0",
+  "type": "array",
+  "minItems": 1,
+  "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+      "semana",
+      "data_ini",
+      "data_fim",
+      "canal",
+      "valor",
+      "pecas",
+      "clientes",
+      "cestas",
+      "ticket",
+      "pecas_por_cesta",
+      "valor_aa",
+      "pecas_aa",
+      "clientes_aa",
+      "var_valor_aa",
+      "var_clientes_aa"
+    ],
+    "properties": {
+      "semana": {
+        "type": "integer"
+      },
+      "data_ini": {
+        "type": "string",
+        "minLength": 1
+      },
+      "data_fim": {
+        "type": "string",
+        "minLength": 1
+      },
+      "canal": {
+        "type": "string",
+        "enum": [
+          "todos",
+          "canal 1",
+          "canal 2"
+        ]
+      },
+      "valor": {
+        "type": "integer"
+      },
+      "pecas": {
+        "type": "integer"
+      },
+      "clientes": {
+        "type": "integer"
+      },
+      "cestas": {
+        "type": "integer"
+      },
+      "ticket": {
+        "type": "number"
+      },
+      "pecas_por_cesta": {
+        "type": "number"
+      },
+      "valor_aa": {
+        "type": [
+          "integer",
+          "null"
+        ]
+      },
+      "pecas_aa": {
+        "type": [
+          "integer",
+          "null"
+        ]
+      },
+      "clientes_aa": {
+        "type": [
+          "integer",
+          "null"
+        ]
+      },
+      "var_valor_aa": {
+        "type": [
+          "number",
+          "null"
+        ]
+      },
+      "var_clientes_aa": {
+        "type": [
+          "number",
+          "null"
+        ]
+      }
+    }
+  }
+}

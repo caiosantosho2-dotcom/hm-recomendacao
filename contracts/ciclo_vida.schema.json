@@ -1,0 +1,74 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "hm-recomendacao/ciclo_vida.schema.json",
+  "title": "ciclo_vida.json do painel",
+  "x-versao": "1.0.0",
+  "type": "array",
+  "minItems": 1,
+  "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+      "semana_vida",
+      "dimensao",
+      "item",
+      "artigos_lancados",
+      "artigos_com_venda",
+      "valor",
+      "pecas",
+      "pecas_abaixo",
+      "part_artigos_com_venda",
+      "part_valor_vida",
+      "part_valor_vida_acum",
+      "part_pecas_abaixo"
+    ],
+    "properties": {
+      "semana_vida": {
+        "type": "integer"
+      },
+      "dimensao": {
+        "type": "string",
+        "minLength": 1
+      },
+      "item": {
+        "type": "string",
+        "minLength": 1
+      },
+      "artigos_lancados": {
+        "type": "integer"
+      },
+      "artigos_com_venda": {
+        "type": "integer"
+      },
+      "valor": {
+        "type": "integer"
+      },
+      "pecas": {
+        "type": "integer"
+      },
+      "pecas_abaixo": {
+        "type": "integer"
+      },
+      "part_artigos_com_venda": {
+        "type": "number",
+        "minimum": 0,
+        "maximum": 1
+      },
+      "part_valor_vida": {
+        "type": "number",
+        "minimum": 0,
+        "maximum": 1
+      },
+      "part_valor_vida_acum": {
+        "type": "number",
+        "minimum": 0,
+        "maximum": 1
+      },
+      "part_pecas_abaixo": {
+        "type": "number",
+        "minimum": 0,
+        "maximum": 1
+      }
+    }
+  }
+}

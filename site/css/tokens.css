@@ -1,0 +1,105 @@
+/* Origem: retail-bi-dashboard/site/css/tokens.css (painel Dunnhumby v4.3), copiado na fase 5 do hm-recomendacao (decisão nº 38).
+   Mudou aqui: nada nas cores; as variáveis de segmento não são usadas neste painel. */
+/* Tokens do painel, tema claro (v4.2). Nenhuma cor fora daqui: o app.css usa var(--…) e o tema.js lê estes valores.
+   Mudou uma cor? Rode .claude/skills/designing-dashboard-ui/scripts/check_contrast.py site/css/tokens.css
+   e atualize a tabela em docs/validacao/ (a última: v4_3_ajustes.md). */
+:root {
+  color-scheme: light;
+
+  /* Paleta de origem (v4.2). Rosa e pêssego só como fundo; nos gráficos, as versões escurecidas abaixo. */
+  --paleta-primaria: #4349E6;
+  --paleta-lavanda: #8A7AD6;
+  --paleta-rosa: #D6A6C4;
+  --paleta-pessego: #FDBFB2;
+
+  /* Superfícies */
+  --surface-page: #F5F5FA;
+  --surface-panel: #FFFFFF;
+  --surface-raised: #EEEEF6;   /* hover, item selecionado, tooltip não usa */
+  --surface-soft: #FFF1EE;     /* destaque suave (pêssego clarinho) */
+  --border: #E3E3EC;
+  --grid: #ECECF2;             /* linhas de grade dos gráficos */
+  --axis: #8E90A6;             /* linha do eixo e linhas neutras (marca, não texto) */
+  --shadow-popover: 0 8px 24px rgb(26 26 46 / 0.14);
+  --shadow-painel-filtros: 4px 0 24px rgb(26 26 46 / 0.18);
+  --backdrop: rgb(26 26 46 / 0.35);
+
+  /* Texto: nenhum cinza-claro, tudo com pelo menos 4,5:1 nas superfícies acima */
+  --text-primary: #1A1A2E;
+  --text-secondary: #4A4C60;
+  --text-muted: #55576B;       /* eixos, notas, legendas: escuro o bastante para texto pequeno */
+  --text-on-color: #FFFFFF;    /* texto sobre a primária */
+
+  /* Destaque de interface: aba ativa, botão pressionado, link, foco */
+  --accent: #4349E6;
+  --accent-text: #FFFFFF;
+  --link: #4349E6;
+
+  /* Séries de dado */
+  --data-primaria: #4349E6;    /* série principal */
+  --data-secundaria: #8A7AD6;  /* séries secundárias (nunca texto pequeno) */
+  --data-anterior: #6E7085;    /* ano anterior, tracejado */
+
+  /* Segmentos (v4.3): ordem fixa, nenhum verde (verde e vermelho são só para variação). Todos com 3:1 no branco;
+     menor distância entre os 4 (ΔE CIE76, também na simulação de daltonismo de Machado) = 31,0. Tabela em
+     docs/validacao/v4_3_ajustes.md. */
+  --seg-fieis: #4349E6;        /* primária */
+  --seg-regulares: #EA6655;    /* coral, do pêssego (3,22:1; texto escuro por cima, 5,30:1) */
+  --seg-esporadicos: #D470BB;  /* rosa (3,07:1; texto escuro por cima, 5,55:1) */
+  --seg-em-pausa: #4D4D50;     /* cinza escuro neutro (branco por cima, 8,42:1) */
+  --seg-outros: #6B6F78;       /* "Sem segmento" e "Outros": sempre com listras e rótulo, nunca só a cor */
+
+  /* Status: reservado para subiu/caiu e alerta. Sempre com ícone + texto, por isso com 4,5:1. */
+  --status-good: #1E7B3A;
+  --status-warning: #8A5A00;
+  --status-critical: #B42318;
+
+  /* Quadrante "Onde agir no mix": áreas de fundo, com o nome do quadrante no canto */
+  --quad-investir: #E6E7FC;    /* primária clarinha */
+  --quad-manter: #EEEAFA;      /* lavanda clarinha */
+  --quad-defender: #F7E8F1;    /* rosa clarinho */
+  --quad-rever: #FFEAE5;       /* pêssego clarinho */
+
+  /* Sequencial (primária), do mais claro (baixo) ao mais escuro (alto) */
+  --seq-1: #E1E2FB;
+  --seq-2: #C3C5F7;
+  --seq-3: #9A9EF1;
+  --seq-4: #6F74EB;
+  --seq-5: #4349E6;
+  --seq-6: #262A9C;
+
+  /* Divergente: primária (abaixo de 100) <-> neutro claro <-> rosa escurecido (acima de 100).
+     No fundo claro, perto do neutro = claro e apagado; extremos = escuros e salientes. */
+  --div-neg-3: #262A9C;   /* muito abaixo */
+  --div-neg-2: #4349E6;
+  --div-neg-1: #8F93EF;   /* pouco abaixo */
+  --div-mid: #E4E4EC;     /* neutro (índice ~100) */
+  --div-pos-1: #D79BC1;   /* pouco acima */
+  --div-pos-2: #C2639F;
+  --div-pos-3: #8A3770;   /* muito acima */
+
+  /* Tipografia (v4.2): texto 16 px, notas e rótulos 14 px, nada abaixo de 13 px */
+  --font-ui: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --fs-kpi: 28px;
+  --fs-title: 17px;
+  --fs-body: 16px;
+  --fs-small: 14px;
+  --fs-min: 13px;
+  --fw-body: 500;
+  --fw-strong: 600;
+
+  /* Gráficos (lidos pelo tema do ECharts) */
+  --chart-fs-axis: 13px;
+  --chart-fs-label: 13px;
+  --chart-fs-legend: 14px;
+  --chart-fs-tooltip: 14px;
+
+  /* Espaço e forma */
+  --gap: 12px;
+  --pad: 16px;
+  --radius-panel: 12px;
+  --radius-pill: 999px;        /* só nos filtros (v4.3) */
+  --radius-tag: 4px;           /* etiquetas dos cards */
+  --radius-control: 6px;       /* controle segmentado, botão Tabela */
+  --sidebar-w: 248px;
+}

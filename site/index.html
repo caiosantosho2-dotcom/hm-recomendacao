@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Painel H&amp;M · varejo de moda e recomendação</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/app.css">
+  <script src="https://cdn.jsdelivr.net/npm/echarts@6.1.0/dist/echarts.min.js"></script>
+  <script type="module" src="js/app.js"></script>
+</head>
+<body>
+<div class="app">
+  <header class="topbar">
+    <h1 class="topbar__titulo">Painel H&amp;M · varejo de moda e recomendação</h1>
+    <span class="topbar__periodo" id="periodo-base">Base: 20/09/2018 a 22/09/2020 · carregando…</span>
+  </header>
+
+  <nav class="abas" role="tablist" aria-label="Abas do painel">
+    <button class="aba" role="tab" id="aba-visao" aria-controls="painel-visao" aria-selected="true">Visão geral</button>
+    <button class="aba" role="tab" id="aba-sortimento" aria-controls="painel-sortimento" aria-selected="false" tabindex="-1">Sortimento</button>
+    <button class="aba" role="tab" id="aba-preco" aria-controls="painel-preco" aria-selected="false" tabindex="-1">Preço e remarcação</button>
+    <button class="aba" role="tab" id="aba-recomendacao" aria-controls="painel-recomendacao" aria-selected="false" tabindex="-1">Recomendação</button>
+    <button class="aba" role="tab" id="aba-metodologia" aria-controls="painel-metodologia" aria-selected="false" tabindex="-1">Metodologia</button>
+  </nav>
+
+  <div class="filtros" id="filtros">
+    <div class="filtros__grupo" role="group" aria-labelledby="rotulo-periodo">
+      <span class="filtros__rotulo" id="rotulo-periodo">Período</span>
+      <button class="filtro" type="button" data-periodo="ultimas_4s" aria-pressed="false">4 semanas</button>
+      <button class="filtro" type="button" data-periodo="ultimas_13s" aria-pressed="false">13 semanas</button>
+      <button class="filtro" type="button" data-periodo="ultimas_26s" aria-pressed="false">26 semanas</button>
+      <button class="filtro" type="button" data-periodo="ultimas_52s" aria-pressed="true">52 semanas</button>
+    </div>
+    <div class="filtros__grupo" role="group" aria-labelledby="rotulo-canal">
+      <span class="filtros__rotulo" id="rotulo-canal">Canal</span>
+      <button class="filtro" type="button" data-canal="todos" aria-pressed="true">Todos</button>
+      <button class="filtro" type="button" data-canal="canal 1" aria-pressed="false">Loja (canal 1)</button>
+      <button class="filtro" type="button" data-canal="canal 2" aria-pressed="false">Online (canal 2)</button>
+    </div>
+    <p class="nota" id="nota-filtros">Comparação sempre contra as mesmas semanas do ano anterior.</p>
+  </div>
+
+  <main>
+    <!-- Aba 1 -->
+    <section class="aba-painel" id="painel-visao" role="tabpanel" aria-labelledby="aba-visao">
+      <div class="kpis" id="kpis" aria-live="polite"></div>
+      <article class="painel painel--principal col-12">
+        <h2 class="painel__titulo">Venda por semana contra o ano anterior</h2>
+        <p class="painel__subtitulo" id="sub-vendas">Valor relativo (preço × 59.000; não é moeda). Faixa sombreada = período escolhido.</p>
+        <div class="painel__grafico" id="g-vendas" role="img" aria-label="Venda semanal e ano anterior"></div>
+      </article>
+      <article class="painel col-6">
+        <h2 class="painel__titulo">Loja e online, semana a semana</h2>
+        <p class="painel__subtitulo">Valor de cada canal, empilhado. Em 25/03 a 28/04/2020 a loja não vendeu: lojas fechadas na pandemia.</p>
+        <div class="painel__grafico" id="g-canais" role="img" aria-label="Parcela do valor por canal ao longo do tempo"></div>
+      </article>
+      <article class="painel col-6">
+        <h2 class="painel__titulo">Clientes novos e quantos voltam em 8 semanas</h2>
+        <p class="painel__subtitulo">Novo = sem compra nas 26 semanas anteriores. Recompra medida até jun/2020 (depois, a janela passa do fim da base).</p>
+        <div class="painel__grafico" id="g-clientes" role="img" aria-label="Clientes novos por mês e taxa de recompra"></div>
+      </article>
+    </section>
+
+    <!-- Aba 2 -->
+    <section class="aba-painel" id="painel-sortimento" role="tabpanel" aria-labelledby="aba-sortimento" hidden>
+      <article class="painel painel--principal col-8">
+        <div class="painel__cabecalho">
+          <div>
+            <h2 class="painel__titulo">O que puxa a venda</h2>
+            <p class="painel__subtitulo" id="sub-mix">Parcela do valor no período; marcador = mesma parcela no ano anterior.</p>
+          </div>
+          <div class="filtros__grupo" role="group" aria-label="Recorte do sortimento" id="seletor-dimensao">
+            <button class="segmento" type="button" data-dimensao="grupo" aria-pressed="true">Grupo</button>
+            <button class="segmento" type="button" data-dimensao="linha" aria-pressed="false">Linha</button>
+            <button class="segmento" type="button" data-dimensao="departamento" aria-pressed="false">Departamento</button>
+            <button class="segmento" type="button" data-dimensao="tipo" aria-pressed="false">Tipo</button>
+            <button class="segmento" type="button" data-dimensao="cor" aria-pressed="false">Cor</button>
+          </div>
+        </div>
+        <div class="painel__grafico painel__grafico--alto" id="g-mix" role="img" aria-label="Ranking por parcela do valor"></div>
+      </article>
+      <article class="painel col-4">
+        <h2 class="painel__titulo">Quem ganhou e quem perdeu espaço</h2>
+        <p class="painel__subtitulo">Mudança da parcela do valor contra o ano anterior, em pontos percentuais.</p>
+        <div class="painel__grafico painel__grafico--alto" id="g-mix-dif" role="img" aria-label="Ganho e perda de participação"></div>
+      </article>
+      <article class="painel col-6">
+        <h2 class="painel__titulo">Ciclo de vida: quando a peça vende</h2>
+        <p class="painel__subtitulo">Parcela acumulada da venda das 26 primeiras semanas de vida. 50.657 peças lançadas entre nov/2018 e mar/2020.</p>
+        <div class="painel__grafico" id="g-ciclo" role="img" aria-label="Venda acumulada por semana de vida"></div>
+      </article>
+      <article class="painel col-6">
+        <h2 class="painel__titulo">Ciclo de vida: peças ainda vendendo e remarcadas</h2>
+        <p class="painel__subtitulo">Das peças lançadas, quantas ainda vendem; das peças vendidas, quantas abaixo do preço cheio.</p>
+        <div class="painel__grafico" id="g-ciclo-abaixo" role="img" aria-label="Peças vendendo e remarcadas por semana de vida"></div>
+      </article>
+    </section>
+
+    <!-- Aba 3 -->
+    <section class="aba-painel" id="painel-preco" role="tabpanel" aria-labelledby="aba-preco" hidden>
+      <div class="kpis kpis--4" id="kpis-preco" aria-live="polite"></div>
+      <article class="painel painel--principal col-12">
+        <h2 class="painel__titulo">Quanto da venda sai abaixo do preço cheio</h2>
+        <p class="painel__subtitulo">Abaixo do preço cheio = preço ≤ 90% da mediana das 4 primeiras semanas de venda da peça. Faixa sombreada = período escolhido.</p>
+        <div class="painel__grafico" id="g-abaixo" role="img" aria-label="Parcela do valor abaixo do preço cheio por semana"></div>
+      </article>
+      <article class="painel col-6">
+        <h2 class="painel__titulo">Por grupo de produto</h2>
+        <p class="painel__subtitulo">Parcela do valor abaixo do preço cheio, semana a semana, no período.</p>
+        <div class="painel__grafico" id="g-abaixo-grupo" role="img" aria-label="Parcela abaixo do preço cheio por grupo"></div>
+      </article>
+      <article class="painel col-6">
+        <h2 class="painel__titulo">Por linha (todos os canais)</h2>
+        <p class="painel__subtitulo">Cada célula = uma linha numa semana do período; mais escuro = mais venda remarcada.</p>
+        <div class="painel__grafico painel__grafico--alto" id="g-abaixo-linha" role="img" aria-label="Mapa de calor de remarcação por linha e semana"></div>
+      </article>
+    </section>
+
+    <!-- Aba 4 -->
+    <section class="aba-painel" id="painel-recomendacao" role="tabpanel" aria-labelledby="aba-recomendacao" hidden>
+      <div class="destaque" id="destaque-rec" aria-live="polite"></div>
+      <article class="painel painel--principal col-6">
+        <h2 class="painel__titulo">MAP@12 de cada lista no teste final</h2>
+        <p class="painel__subtitulo">Semana 16–22/09/2020, 68.984 clientes que compraram. C0 = 12 mais vendidas da semana anterior (régua).</p>
+        <div class="painel__grafico" id="g-listas" role="img" aria-label="MAP@12 por lista na semana de teste"></div>
+      </article>
+      <article class="painel col-6">
+        <h2 class="painel__titulo">Seis semanas de teste</h2>
+        <p class="painel__subtitulo">MAP@12 por semana. Semana 0 = teste final; 1 = validação; 2 a 5 = teste no passado.</p>
+        <div class="painel__grafico" id="g-semanas" role="img" aria-label="MAP@12 por semana"></div>
+      </article>
+      <article class="painel col-6">
+        <div class="painel__cabecalho">
+          <div>
+            <h2 class="painel__titulo">Ganho da lista própria, com margem de erro</h2>
+            <p class="painel__subtitulo">Diferença de MAP@12 e IC de 95% (bootstrap por cliente, 200 réplicas, correção de Holm).</p>
+          </div>
+          <div class="filtros__grupo" role="group" aria-label="Período do teste" id="seletor-ic">
+            <button class="segmento" type="button" data-ic="semana 0" aria-pressed="true">Semana 0</button>
+            <button class="segmento" type="button" data-ic="semanas 2-5" aria-pressed="false">Semanas 2–5</button>
+          </div>
+        </div>
+        <div class="painel__grafico" id="g-ic" role="img" aria-label="Diferenças com intervalo de confiança"></div>
+      </article>
+      <article class="painel col-6">
+        <h2 class="painel__titulo">Para quem a lista própria funciona</h2>
+        <p class="painel__subtitulo">MAP@12 na semana 0 por tipo de cliente e canal da compra: lista própria (O0a) contra as 12 mais vendidas (C0).</p>
+        <div class="painel__grafico" id="g-cortes" role="img" aria-label="MAP@12 por tipo de cliente e canal"></div>
+      </article>
+    </section>
+
+    <!-- Aba 5 -->
+    <section class="aba-painel" id="painel-metodologia" role="tabpanel" aria-labelledby="aba-metodologia" hidden>
+      <article class="painel col-12 texto">
+        <h2>Fonte</h2>
+        <p>Base pública da competição "H&amp;M Personalized Fashion Recommendations" (Kaggle), para uso não comercial: 31,8 milhões de peças vendidas, 1,37 milhão de clientes e 105 mil artigos, de 20/09/2018 a 22/09/2020. Nenhum dado bruto está publicado: o painel lê só agregados.</p>
+        <h2>Camadas</h2>
+        <p>Databricks Free Edition, Unity Catalog <code>hm</code>: <strong>bronze</strong> (CSVs como texto), <strong>silver</strong> (tipos, regras de limpeza, 0 linhas rejeitadas; unidades e valor batem com a bronze nas 105 semanas) e <strong>gold</strong> (métricas do painel e avaliação da recomendação). Cada métrica tem uma definição só, calculada na gold; o painel não faz conta.</p>
+        <h2>Definições que mudam a leitura</h2>
+        <table>
+          <tr><th>Termo</th><th>Definição</th></tr>
+          <tr><td>Valor</td><td>Soma de preço × 59.000 × quantidade. O preço da base é uma escala anonimizada: serve para comparar, não é moeda.</td></tr>
+          <tr><td>Cesta</td><td>Cliente, dia e canal. A base não tem número de pedido.</td></tr>
+          <tr><td>Canal</td><td>A base diz só "1" e "2". O canal 1 não vende nada de 25/03 a 28/04/2020 (lojas fechadas na pandemia): por isso 1 = loja e 2 = online. É inferência.</td></tr>
+          <tr><td>Preço cheio</td><td>Mediana do preço nas 4 primeiras semanas de venda da peça. "Abaixo" = preço ≤ 90% dele. É remarcação inferida, não desconto declarado.</td></tr>
+          <tr><td>Cliente novo</td><td>Sem nenhuma compra nas 26 semanas anteriores. A mesma regra vale no painel e na avaliação da recomendação.</td></tr>
+          <tr><td>Ano anterior</td><td>As mesmas semanas 52 semanas antes (mesmo dia da semana). Só existe a partir de set/2019.</td></tr>
+        </table>
+        <h2>Recomendação</h2>
+        <p>Para cada cliente, 12 peças. Candidatas de 5 fontes, todas construídas só com dados anteriores à semana avaliada: recompra (C2, 26 semanas), outra cor da mesma peça (C3), "quem comprou X levou Y" (C4), mais vendidas da faixa etária (C1) e as 12 mais vendidas da semana anterior (C0, a régua). A lista própria (O0a) junta as fontes nessa ordem: C2, C3, C4, C1. A ordem foi escolhida na semana de validação, numa amostra de 10% dos clientes, e medida uma vez na base inteira em 6 semanas.</p>
+        <p>Métrica: MAP@12, como na competição, e taxa de acerto (cliente com pelo menos 1 peça certa entre as 12). Margem de erro por bootstrap por cliente (200 réplicas), com correção de Holm para as 12 comparações.</p>
+        <h2>O que ficou de fora e por quê</h2>
+        <ul>
+          <li>Imagens das peças, redes neurais e envio ao placar do Kaggle: fora do escopo do projeto.</li>
+          <li>Fonte C5 (populares nas seções do cliente): descartada na exploração: cada 10 candidatas dela acertavam 0,44 p.p. das compras, contra pelo menos 0,7 das outras fontes (o mesmo que a cauda das mais vendidas).</li>
+          <li>Loja comparável e marca própria: a base não tem loja nem marca.</li>
+          <li>Ordenador com modelo (LightGBM): próxima fase; só entra se ganhar da lista O0a com margem de erro.</li>
+        </ul>
+        <h2>Limitações</h2>
+        <ul>
+          <li>Associação, não causa: o painel mostra o que aconteceu; o efeito de mandar a lista a clientes só se mede com grupo de controle.</li>
+          <li>Peças que já vendiam no início da base têm o preço cheio medido no meio da vida.</li>
+          <li>A queda de Baby/Children (−62% contra o ano anterior) não foi investigada.</li>
+        </ul>
+        <p class="nota" id="manifest-nota">Dados exportados em: carregando…</p>
+      </article>
+    </section>
+  </main>
+</div>
+</body>
+</html>
