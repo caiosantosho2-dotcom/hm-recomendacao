@@ -1,12 +1,12 @@
 -- =====================================================================
--- Gold · rotulos_semana: o que cada cliente comprou de fato em cada semana avaliada.
+-- Gold · rotulos_semana: o que cada cliente comprou de fato em cada semana avaliada (0–5) e de treino do O1 (6–8).
 -- Grão: semana × cliente × peça (distinta). Base inteira; a amostra é aplicada na avaliação.
 -- Também marca, por cliente e semana, o corte novo/recorrente (decisão nº 24) e o canal.
 -- GRAVA (autorizado para a fase 4 em 17/12/2026).
 -- =====================================================================
 CREATE OR REPLACE TABLE hm.gold.rotulos_semana AS
 WITH params AS (
-  SELECT DATE'2020-09-22' AS data_fim, 5 AS ultima_semana_avaliada, 26 AS novo_semanas
+  SELECT DATE'2020-09-22' AS data_fim, 8 AS ultima_semana_avaliada, 26 AS novo_semanas  -- 6–8: treino do O1 (nº 40)
 ),
 tx AS (
   SELECT t.customer_id, t.article_id, t.quantidade, t.sales_channel_id,

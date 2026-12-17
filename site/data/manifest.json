@@ -1,6 +1,6 @@
 {
-  "gerado_em": "2026-12-17T15:39:17Z",
-  "commit": "cbe28ae",
+  "gerado_em": "2026-12-17T16:15:17Z",
+  "commit": "baad8db",
   "versao_contrato": "1.0.0",
   "arquivos": {
     "periodos": {
@@ -46,16 +46,16 @@
       "versao_delta": 1
     },
     "recomendacao": {
-      "linhas": 252,
-      "bytes": 29448,
+      "linhas": 282,
+      "bytes": 32981,
       "fonte": "hm.gold.avaliacao",
-      "versao_delta": 4
+      "versao_delta": 6
     },
     "recomendacao_ic": {
-      "linhas": 12,
-      "bytes": 2799,
+      "linhas": 20,
+      "bytes": 4674,
       "fonte": "hm.gold.avaliacao_ic",
-      "versao_delta": 0
+      "versao_delta": 1
     }
   }
 }

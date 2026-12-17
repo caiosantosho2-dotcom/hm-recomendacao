@@ -1,0 +1,20 @@
+# Parâmetros da fase 6 (ordenador O1, LightGBM LambdaRank). Decisões nº 40 a 44.
+# O notebook notebooks/04_recomendacao/treinar_o1.py repete estes valores; mudou aqui, mude lá.
+o1:
+  lightgbm: "4.6.0"
+  semente: 42
+  objetivo: lambdarank           # rótulo = comprou a peça na semana; grupo = (semana, cliente)
+  metrica_parada: map@12
+  learning_rate: 0.05
+  feature_fraction: 0.8
+  bagging_fraction: 0.8
+  grade:                          # escolha por MAP@12 na semana 1 (validação), amostra s1
+    num_leaves: [31, 63, 127]
+    min_data_in_leaf: [50, 200]
+  max_rodadas: 1000
+  parada_antecipada: 50
+  ajuste: {treino: [2, 3, 4], validacao: 1}
+  semanas_teste: [0, 2, 3, 4, 5]
+  semanas_treino: 3               # treina em w+1 .. w+3 para testar w
+  amostra_treino: {semente: s1, milesimos: 100}
+  features_base_inteira: [0, 2, 3, 4, 5]   # demais semanas só na amostra

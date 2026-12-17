@@ -1,10 +1,10 @@
-// Aba 4 · Recomendação: lista própria (O0a) contra as 12 mais vendidas (C0), com margem de erro (fase 4).
+// Aba 4 · Recomendação: lista própria (O0a) contra as 12 mais vendidas (C0), e o modelo O1 contra a O0a (fases 4 e 6).
 import { carregar } from '../dados.js';
 import { fmt, NOME_CANAL } from '../formatar.js';
 import { base, desenhar as grafico, COR } from '../tema.js';
 
 const NOME_LISTA = {
-  O0a: 'O0a · lista própria', O0b: 'O0b · ordem alternativa', C0: 'C0 · 12 mais vendidas',
+  O1: 'O1 · modelo LightGBM', O0a: 'O0a · lista própria', O0b: 'O0b · ordem alternativa', C0: 'C0 · 12 mais vendidas',
   C1: 'C1 · faixa etária', C2: 'C2 · recompra', C3: 'C3 · outra cor', C4: 'C4 · comprou X levou Y',
 };
 const NOME_CORTE = { total: 'Todos', novo: 'Clientes novos', recorrente: 'Recorrentes', ...NOME_CANAL };
@@ -21,8 +21,9 @@ export async function desenhar(estado) {
   const c = de(0, 'C0', 'total');
   const gMap = icDe('semana 0', 'map12', 'total');
   const gAc = icDe('semana 0', 'acerto', 'total');
-  const gRec = icDe('semana 0', 'map12', 'recorrente');
-  const gNov = icDe('semana 0', 'map12', 'novo');
+  const m1 = de(0, 'O1', 'total');
+  const gO1 = icDe('semana 0', 'map12', 'total', 'O1 − O0a');
+  const gO1nov = icDe('semanas 2-5', 'map12', 'novo', 'O1 − O0a');
   const casa = (v) => fmt.decimal(v, 1);
   document.getElementById('destaque-rec').innerHTML = `
     <div class="kpi"><p class="kpi__rotulo">MAP@12 no teste final</p>
@@ -33,13 +34,14 @@ export async function desenhar(estado) {
       <p class="kpi__valor">${fmt.pctDireto(o.taxa_acerto)} <span class="nota">contra ${fmt.pctDireto(c.taxa_acerto)}</span></p>
       <p class="kpi__variacao"><span class="sobe">+${casa(gAc.diferenca)} p.p.</span> (IC 95%: ${casa(gAc.ic_inf)} a ${casa(gAc.ic_sup)}),
       ${fmt.decimal(gAc.ganho_relativo_pct, 0)}% mais clientes acertados</p></div>
-    <div class="kpi"><p class="kpi__rotulo">Onde está o ganho</p>
-      <p class="kpi__valor">+${fmt.decimal(gRec.ganho_relativo_pct, 0)}% <span class="nota">recorrentes</span></p>
-      <p class="kpi__variacao">Clientes novos: +${fmt.decimal(gNov.ganho_relativo_pct, 0)}%. Sem histórico, eles recebem só a lista da faixa etária.</p></div>`;
+    <div class="kpi"><p class="kpi__rotulo">Modelo O1 sobre a lista própria</p>
+      <p class="kpi__valor">${map(m1.map12)} <span class="nota">contra ${map(o.map12)}</span></p>
+      <p class="kpi__variacao"><span class="sobe">+${fmt.decimal(gO1.ganho_relativo_pct, 0)}%</span> (IC 95% da diferença: ${map(gO1.ic_inf)} a ${map(gO1.ic_sup)});
+      com clientes novos o modelo perde (<span class="desce">${fmt.decimal(gO1nov.ganho_relativo_pct, 0)}%</span> nas semanas 2–5)</p></div>`;
 
   // MAP@12 por lista, semana 0
   const listas = rec.filter((r) => r.semana === 0 && r.corte === 'total').sort((a, b) => b.map12 - a.map12);
-  const corLista = (l) => (l === 'O0a' ? COR.serie : l === 'C0' ? COR.categorias[1] : COR.secundaria);
+  const corLista = (l) => (l === 'O1' ? COR.textoPrimario : l === 'O0a' ? COR.serie : l === 'C0' ? COR.categorias[1] : COR.secundaria);
   grafico('g-listas', {
     ...base('MAP@12 por lista no teste final'),
     tooltip: { trigger: 'axis', axisPointer: { type: 'shadow' },
@@ -61,9 +63,9 @@ export async function desenhar(estado) {
     grid: { left: 56, right: 16, top: 36, bottom: 32 },
     xAxis: { type: 'category', data: semanas.map((s) => `${fmt.dataCurta(dataDe[s])}${s === 0 ? ' (teste)' : s === 1 ? ' (valid.)' : ''}`) },
     yAxis: { type: 'value', axisLabel: { formatter: (v) => fmt.decimal(v, 3) } },
-    series: ['O0a', 'C2', 'C0'].map((l) => ({
-      name: NOME_LISTA[l], type: 'line', symbol: 'circle', symbolSize: 7, data: semanas.map((s) => de(s, l, 'total').map12),
-      color: l === 'O0a' ? COR.serie : l === 'C0' ? COR.categorias[1] : COR.secundaria,
+    series: ['O1', 'O0a', 'C0'].map((l) => ({
+      name: NOME_LISTA[l], type: 'line', symbol: 'circle', symbolSize: 7, data: semanas.map((s) => de(s, l, 'total')?.map12 ?? null),
+      color: l === 'O1' ? COR.textoPrimario : l === 'O0a' ? COR.serie : COR.categorias[1],
       ...(l === 'C0' ? { lineStyle: { type: 'dashed' } } : {}),
     })),
   });
@@ -75,7 +77,7 @@ export async function desenhar(estado) {
     ...base('Diferença de MAP@12 com intervalo de confiança'),
     tooltip: { trigger: 'item', formatter: (p) => { const r = linhasIc[p.dataIndex]; return `<strong>${rotuloIc(r)}</strong><br>diferença ${map(r.diferenca)}<br>IC 95%: ${map(r.ic_inf)} a ${map(r.ic_sup)}<br>${fmt.contagem(r.clientes)} clientes${r.ganho_relativo_pct === null ? '' : `<br>ganho relativo: +${fmt.decimal(r.ganho_relativo_pct, 0)}%`}`; } },
     grid: { left: 8, right: 24, top: 8, bottom: 32, containLabel: true },
-    xAxis: { type: 'value', min: 0, axisLabel: { formatter: (v) => fmt.decimal(v, 3) } },
+    xAxis: { type: 'value', axisLabel: { formatter: (v) => fmt.decimal(v, 3) } },
     yAxis: { type: 'category', inverse: true, data: linhasIc.map(rotuloIc) },
     series: [{
       type: 'custom', name: 'IC 95%',
@@ -86,7 +88,7 @@ export async function desenhar(estado) {
         const [x0, yc] = api.coord([api.value(1), y]);
         const [x1] = api.coord([api.value(2), y]);
         const [xm] = api.coord([api.value(3), y]);
-        const cor = COR.serie;
+        const cor = api.value(1) > 0 ? COR.serie : api.value(2) < 0 ? COR.desce : COR.anoAnterior;
         return { type: 'group', children: [
           { type: 'line', shape: { x1: x0, y1: yc, x2: x1, y2: yc }, style: { stroke: cor, lineWidth: 2 } },
           { type: 'line', shape: { x1: x0, y1: yc - 7, x2: x0, y2: yc + 7 }, style: { stroke: cor, lineWidth: 2 } },
@@ -106,9 +108,9 @@ export async function desenhar(estado) {
     grid: { left: 8, right: 16, top: 36, bottom: 8, containLabel: true },
     xAxis: { type: 'category', data: cortes.map((k) => `${NOME_CORTE[k]}\n${fmt.compacto(de(0, 'O0a', k).clientes)} clientes`) },
     yAxis: { type: 'value', axisLabel: { formatter: (v) => fmt.decimal(v, 3) } },
-    series: ['O0a', 'C0'].map((l) => ({
+    series: ['O1', 'O0a', 'C0'].map((l) => ({
       name: NOME_LISTA[l], type: 'bar', data: cortes.map((k) => de(0, l, k).map12),
-      color: l === 'O0a' ? COR.serie : COR.categorias[1],
+      color: l === 'O1' ? COR.textoPrimario : l === 'O0a' ? COR.serie : COR.categorias[1],
     })),
   });
 }

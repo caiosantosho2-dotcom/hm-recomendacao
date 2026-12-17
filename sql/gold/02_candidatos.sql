@@ -2,12 +2,13 @@
 -- Gold · candidatos_semana: candidatas da opção A (decisão nº 20) + a lista C0 (régua).
 -- Grão: semana × cliente × peça; uma coluna de posição por fonte (NULL = a fonte não trouxe a peça).
 -- Só para quem comprou na semana avaliada (é quem entra no MAP@12). Tudo construído com semanas > w.
--- Rodadas: desenvolvimento = amostra (milesimos 100), semana 1; final = base inteira (1000), semanas 0–5.
+-- Rodadas: desenvolvimento = amostra (milesimos 100), semana 1; final = base inteira (1000), semanas 0–5;
+-- fase 6: semanas 6–8 acrescentadas para treinar o O1 (decisão nº 40); a avaliação da fase 4 segue só com 0–5.
 -- GRAVA (autorizado para a fase 4 em 17/12/2026).
 -- =====================================================================
 CREATE OR REPLACE TABLE hm.gold.candidatos_semana AS
 WITH params AS (
-  SELECT DATE'2020-09-22' AS data_fim, array(0, 1, 2, 3, 4, 5) AS semanas, 's1' AS semente, 1000 AS milesimos,
+  SELECT DATE'2020-09-22' AS data_fim, array(0, 1, 2, 3, 4, 5, 6, 7, 8) AS semanas, 's1' AS semente, 1000 AS milesimos,
          'base' AS escopo,   -- rodada de desenvolvimento: array(1), 100, 'amostra'
          26 AS c2_semanas, 12 AS c3_semanas, 10 AS c4_parceiros, 4 AS c4_semanas_pares, 4 AS c4_semanas_cliente,
          50 AS c1_k, 12 AS tamanho_lista

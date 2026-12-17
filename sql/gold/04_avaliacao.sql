@@ -3,13 +3,15 @@
 -- AP@12 do cliente = soma, nas posições k com acerto, de (acertos até k / k), dividida por min(peças compradas, 12).
 -- MAP@12 = média do AP@12 entre os clientes que compraram na semana (lista vazia = AP 0).
 -- Universo: clientes de rotulos_semana no escopo (amostra ou base inteira) e nas semanas da rodada.
--- GRAVA (autorizado para a fase 4 em 17/12/2026).
+-- Fase 6: a lista O1 (hm.gold.listas_o1) entra pela mesma conta, só nas semanas de teste 0, 2, 3, 4, 5.
+-- GRAVA (autorizado para a fase 4 em 17/12/2026; O1 na fase 6).
 -- =====================================================================
 
 -- Passo 1: AP@12, acerto e cobertura por cliente, semana e lista (rodada atual).
 CREATE OR REPLACE TABLE hm.gold.ap_cliente AS
 WITH params AS (
-  SELECT array(0, 1, 2, 3, 4, 5) AS semanas, 's1' AS semente, 1000 AS milesimos, 'base' AS escopo, 12 AS tamanho_lista
+  SELECT array(0, 1, 2, 3, 4, 5) AS semanas, 's1' AS semente, 1000 AS milesimos, 'base' AS escopo, 12 AS tamanho_lista,
+         array(0, 2, 3, 4, 5) AS semanas_o1
   -- rodada de desenvolvimento: array(1), 100, 'amostra'
 ),
 rot AS (
@@ -31,7 +33,8 @@ cobertura AS (
 marcadas AS (
   SELECT l.semana, l.customer_id, l.lista, l.posicao,
          CASE WHEN r.article_id IS NOT NULL THEN 1 ELSE 0 END AS acerto
-  FROM hm.gold.listas_semana l
+  FROM (SELECT semana, customer_id, lista, article_id, posicao FROM hm.gold.listas_semana
+        UNION ALL SELECT semana, customer_id, lista, article_id, posicao FROM hm.gold.listas_o1) l
   LEFT JOIN rot r ON r.semana = l.semana AND r.customer_id = l.customer_id AND r.article_id = l.article_id
 ),
 precisao AS (
@@ -44,14 +47,15 @@ por_lista AS (
          sum(acerto) AS acertos
   FROM precisao GROUP BY semana, customer_id, lista
 ),
-listas AS (SELECT explode(array('C0', 'C1', 'C2', 'C3', 'C4', 'O0a', 'O0b')) AS lista)
+listas AS (SELECT explode(array('C0', 'C1', 'C2', 'C3', 'C4', 'O0a', 'O0b', 'O1')) AS lista)
 SELECT c.semana, c.customer_id, l.lista, c.tipo_cliente, c.canal, c.n_rotulos, cb.n_cobertos_a,
        coalesce(pl.soma_precisao, 0) / least(c.n_rotulos, p.tamanho_lista) AS ap12,
        CASE WHEN coalesce(pl.acertos, 0) > 0 THEN 1 ELSE 0 END AS acertou,
        p.escopo
 FROM clientes c CROSS JOIN listas l CROSS JOIN params p
 JOIN cobertura cb ON cb.semana = c.semana AND cb.customer_id = c.customer_id
-LEFT JOIN por_lista pl ON pl.semana = c.semana AND pl.customer_id = c.customer_id AND pl.lista = l.lista;
+LEFT JOIN por_lista pl ON pl.semana = c.semana AND pl.customer_id = c.customer_id AND pl.lista = l.lista
+WHERE l.lista <> 'O1' OR array_contains(p.semanas_o1, c.semana);
 
 -- Passo 2: resumo por semana, lista e corte. Guarda as duas rodadas (amostra e base) lado a lado.
 CREATE TABLE IF NOT EXISTS hm.gold.avaliacao (
