@@ -161,7 +161,7 @@ Base pública: não há dono do dado. Cada pergunta vira **decisão do Caio**, c
 **Tamanho da amostra — decidido (decisão nº 10):** 10% dos clientes, semente `s1`; proporções abaixo de 5% julgadas por diferença absoluta (até 0,1 ponto). **Preço — decisão nº 3 confirmada.**
 
 ## 10. Regras candidatas
-> Propostas. Viram regra só depois de aprovadas pelo Caio e registradas no documento de decisões. Entrada do `/limpeza`.
+> **Aprovadas todas em 17/12/2026 (decisão nº 11)**, com as recomendações da conversa; respostas às perguntas da seção 9 também na decisão nº 11. Entrada do `/limpeza`.
 
 | tabela | coluna | problema | linhas afetadas | % | regra proposta | ação |
 |---|---|---|---:|---:|---|---|

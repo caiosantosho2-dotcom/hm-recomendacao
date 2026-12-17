@@ -16,7 +16,8 @@ Projeto de portfólio sobre a base H&M Personalized Fashion Recommendations (Kag
   - catálogo `hm`;
   - Volume `hm.bronze.raw` com os 3 CSVs (articles, customers, transactions);
   - tabelas Delta `hm.bronze.articles`, `hm.bronze.customers`, `hm.bronze.transactions`, **todas as colunas como texto**.
-- Fase 0.5 (exploração): perfil das 3 tabelas feito (`sql/perfil/*.sql` rodados pelo MCP, resultado em `docs/perfil_hm.md`). Amostra de 10% dos clientes, semente `s1` (decisão nº 10); preço relativo confirmado (decisão nº 3). Falta o Caio decidir as 7 perguntas e as 17 regras candidatas do perfil (parada 2).
+- Fase 0.5 (exploração): perfil das 3 tabelas feito (`sql/perfil/*.sql` rodados pelo MCP, resultado em `docs/perfil_hm.md`). Amostra de 10% dos clientes, semente `s1` (decisão nº 10); preço relativo confirmado (decisão nº 3). Regras aprovadas (decisão nº 11).
+- Fase de limpeza (silver) rodada: `hm.silver.articles`, `customers`, `transactions` (+ `*_rejected`, vazias) a partir de `sql/silver/*.sql`; relatório em `docs/limpeza_hm.md`. Aguardando revisão do Caio.
 - MCP `system-ai-dbsql` ligado ao Claude Code (decisão nº 8): o Claude pode rodar SQL no warehouse do Databricks.
 - Skills perfil, limpeza, lakehouse, metricas, analise e validar ganharam o modo Databricks (decisão nº 5). Ao usá-las aqui, ler o `referencias/modo_databricks.md` de cada uma.
 - Decisões em aberto na spec (seção 11): semanas de histórico nas fontes C2–C5 e número de candidatas por cliente; quais métricas do Dunnhumby fazem sentido em moda.

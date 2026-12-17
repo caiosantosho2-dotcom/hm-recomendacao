@@ -1,0 +1,7 @@
+# Parâmetros da limpeza (silver). Fonte única dos números usados em sql/silver/*.sql.
+# Cada SQL repete o valor num CTE `params` com o mesmo nome; mudou aqui, mude lá (o teste final confere).
+limpeza:
+  limite_rejeicao: 0.01          # fração máxima de linhas rejeitadas por tabela; acima disso a final não é gravada
+  limite_quantidade_atipica: 6   # decisão nº 11, regra 16: quantidade >= 6 marca quantidade_atipica
+  limite_cep_suspeito: 10000     # decisão nº 15: código postal com mais clientes que isso marca cep_suspeito
+  escala_preco: 59000            # decisão nº 3 e nº 12: preco_x59000 = round(price * 59000)
