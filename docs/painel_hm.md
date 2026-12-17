@@ -26,6 +26,12 @@ Publicação: `.github/workflows/pages.yml` publica `site/` no GitHub Pages a ca
 
 Filtros de período (4/13/26/52 semanas) e canal valem nas abas 1 a 3; as abas 4 e 5 não têm filtro.
 
+## Página para o gestor (fase 7)
+`site/gestor.html` + `site/js/gestor.js`, com link no topo do painel (decisão nº 46). Em uma tela, mostra o que fazer, quanto vale e o que os números não dizem, com o desenho do piloto.
+- "Quanto vale" usa a comparação O1h − C0 da taxa de acerto, com IC por bootstrap (`hm.gold.avaliacao_ic`, comparação acrescentada na fase 7). Ela aparece em clientes por 100 mil compradores, arredondada à centena.
+- A única conta no navegador é a diferença em p.p. × 1.000, que só muda a escala.
+- Na última semana: +6.200 clientes com peça certa a cada 100 mil, com cenário conservador de +6.000. Nas semanas 2 a 5: +6.400.
+
 ## Exportação
 | arquivo | linhas | tamanho | fonte |
 |---|---:|---:|---|

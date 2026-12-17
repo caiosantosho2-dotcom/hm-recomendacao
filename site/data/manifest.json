@@ -1,6 +1,6 @@
 {
-  "gerado_em": "2026-12-17T19:10:34Z",
-  "commit": "bcd270b",
+  "gerado_em": "2026-12-17T19:49:17Z",
+  "commit": "c760ca3",
   "versao_contrato": "1.0.0",
   "arquivos": {
     "periodos": {
@@ -52,10 +52,10 @@
       "versao_delta": 8
     },
     "recomendacao_ic": {
-      "linhas": 24,
-      "bytes": 5602,
+      "linhas": 28,
+      "bytes": 6536,
       "fonte": "hm.gold.avaliacao_ic",
-      "versao_delta": 2
+      "versao_delta": 3
     }
   }
 }

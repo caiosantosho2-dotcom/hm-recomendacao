@@ -4,7 +4,8 @@
 -- Comparações (família para Holm, por período): O0a − C0 (MAP e acerto; total, novo, recorrente),
 -- C1 − C0 (MAP), O0a − C2 (MAP: a união acrescenta algo à recompra sozinha?);
 -- fase 6: O1 − O0a (MAP: total, novo, recorrente; acerto), ganho relativo sobre a O0a;
--- O1h − O0a e O1h − O1 (MAP total; decisão nº 45), ganho relativo sobre a O0a e o O1.
+-- O1h − O0a e O1h − O1 (MAP total; decisão nº 45), ganho relativo sobre a O0a e o O1;
+-- fase 7: O1h − C0 (MAP e acerto, total) para a página do gestor (decisão nº 46), ganho relativo sobre a C0.
 -- p bootstrap = 2 × min(fração de réplicas ≤ 0, fração ≥ 0); 200 réplicas → p mínimo informável < 0,005.
 -- GRAVA (autorizado para a fase 4 em 17/12/2026).
 -- =====================================================================
@@ -31,7 +32,8 @@ por_cliente AS (
          sum(CASE WHEN lista = 'O1h' THEN ap12 END) AS ap_o1h,
          sum(CASE WHEN lista = 'C0'  THEN acertou END) AS ac_c0,
          sum(CASE WHEN lista = 'O0a' THEN acertou END) AS ac_o0,
-         sum(CASE WHEN lista = 'O1'  THEN acertou END) AS ac_o1
+         sum(CASE WHEN lista = 'O1'  THEN acertou END) AS ac_o1,
+         sum(CASE WHEN lista = 'O1h' THEN acertou END) AS ac_o1h
   FROM com_corte GROUP BY periodo, corte, customer_id
 ),
 comparacoes AS (
@@ -39,7 +41,8 @@ comparacoes AS (
     ('O0a − C0', 'map12',  'total'), ('O0a − C0', 'map12', 'novo'), ('O0a − C0', 'map12', 'recorrente'),
     ('O0a − C0', 'acerto', 'total'), ('C1 − C0', 'map12', 'total'), ('O0a − C2', 'map12', 'total'),
     ('O1 − O0a', 'map12', 'total'), ('O1 − O0a', 'map12', 'novo'), ('O1 − O0a', 'map12', 'recorrente'),
-    ('O1 − O0a', 'acerto', 'total'), ('O1h − O0a', 'map12', 'total'), ('O1h − O1', 'map12', 'total')
+    ('O1 − O0a', 'acerto', 'total'), ('O1h − O0a', 'map12', 'total'), ('O1h − O1', 'map12', 'total'),
+    ('O1h − C0', 'map12', 'total'), ('O1h − C0', 'acerto', 'total')
     AS t(comparacao, metrica, corte)
 ),
 valores AS (
@@ -51,7 +54,9 @@ valores AS (
               WHEN k.comparacao = 'O1 − O0a' AND k.metrica = 'map12'  THEN p.ap_o1 - p.ap_o0
               WHEN k.comparacao = 'O1 − O0a' AND k.metrica = 'acerto' THEN 100 * (p.ac_o1 - p.ac_o0)
               WHEN k.comparacao = 'O1h − O0a' THEN p.ap_o1h - p.ap_o0
-              WHEN k.comparacao = 'O1h − O1' THEN p.ap_o1h - p.ap_o1 END AS dif,
+              WHEN k.comparacao = 'O1h − O1' THEN p.ap_o1h - p.ap_o1
+              WHEN k.comparacao = 'O1h − C0' AND k.metrica = 'map12'  THEN p.ap_o1h - p.ap_c0
+              WHEN k.comparacao = 'O1h − C0' AND k.metrica = 'acerto' THEN 100 * (p.ac_o1h - p.ac_c0) END AS dif,
          CASE WHEN k.comparacao = 'O1h − O1' THEN p.ap_o1
               WHEN k.comparacao IN ('O1 − O0a', 'O1h − O0a') AND k.metrica = 'map12' THEN p.ap_o0
               WHEN k.comparacao = 'O1 − O0a' THEN 100 * p.ac_o0

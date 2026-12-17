@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>H&amp;M · recomendação personalizada: resumo para o gestor</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/app.css">
+  <script src="https://cdn.jsdelivr.net/npm/echarts@6.1.0/dist/echarts.min.js"></script>
+  <script type="module" src="js/gestor.js"></script>
+</head>
+<body>
+<div class="app">
+  <header class="topbar">
+    <h1 class="topbar__titulo">Recomendação personalizada: resumo para o gestor</h1>
+    <a class="topbar__link" href="index.html">Ver o painel completo</a>
+  </header>
+
+  <main class="aba-painel">
+    <section class="painel painel--principal col-12 texto texto--largo">
+      <h2>O que fazer</h2>
+      <ol>
+        <li><strong>Trocar a vitrine única das 12 peças mais vendidas por uma lista de 12 peças para cada cliente.</strong></li>
+        <li>Para quem já comprou nos últimos 6 meses, a lista vem do modelo (o que o cliente costuma comprar, outras cores das peças dele, o que vende junto). Para o cliente novo, as mais vendidas da faixa etária dele.</li>
+        <li>Antes de levar a todos, fazer um piloto com grupo de controle: é ele que mostra quanto a lista aumenta a venda.</li>
+      </ol>
+    </section>
+
+    <div class="destaque" id="destaque-gestor"><p class="nota">Carregando…</p></div>
+
+    <section class="painel col-8">
+      <h2 class="painel__titulo">O ganho se repete em todas as semanas testadas</h2>
+      <p class="painel__subtitulo">Clientes com pelo menos 1 peça certa na lista, entre os que compraram na semana. Semana 0 = última semana da base; as outras são testes no passado.</p>
+      <div class="painel__grafico" id="g-gestor-semanas" role="img" aria-label="Clientes com pelo menos 1 peça certa por semana, lista personalizada contra as 12 mais vendidas"></div>
+    </section>
+
+    <section class="painel col-4 texto">
+      <h2>O que estes números não dizem</h2>
+      <ul>
+        <li>"Peça certa" quer dizer que o cliente comprou na semana uma peça que estava na lista. Não prova que a lista causou a compra.</li>
+        <li>A conta inclui só quem comprou na semana. Quem não comprou não entra, e é exatamente nesse grupo que a lista poderia gerar venda nova.</li>
+        <li>Não há valor em dinheiro: os preços da base são uma escala disfarçada.</li>
+        <li>Mesmo a melhor lista só pode acertar peças que estão entre as candidatas, que cobrem 13,5% das compras da última semana.</li>
+      </ul>
+    </section>
+
+    <section class="painel col-12 texto texto--largo">
+      <h2>Como seria o piloto</h2>
+      <ul>
+        <li>Sortear clientes para um grupo de controle, que continua vendo as 12 mais vendidas; o resto recebe a lista personalizada.</li>
+        <li>Medir por 4 semanas: venda por cliente, clientes que compraram e peças por compra, nos dois grupos.</li>
+        <li>O tamanho do grupo de controle depende do menor ganho de venda que vale o custo da mudança. Essa resposta é do negócio e precisa vir antes do piloto.</li>
+      </ul>
+      <p class="nota" id="manifest-nota"></p>
+    </section>
+  </main>
+</div>
+</body>
+</html>

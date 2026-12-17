@@ -1,0 +1,403 @@
+{
+  "name": "hm-recomendacao pipeline",
+  "description": "Bronze → silver → gold do painel → candidatas e O0 → O1/O1h → avaliação e bootstrap → MLflow. Gerado de jobs/pipeline_hm.json por scripts/criar_job.py (decisão nº 48).",
+  "max_concurrent_runs": 1,
+  "tasks": [
+    {
+      "task_key": "bronze",
+      "depends_on": [],
+      "sql_task": {
+        "file": {
+          "path": "{{raiz}}/sql/01_bronze.sql",
+          "source": "WORKSPACE"
+        },
+        "warehouse_id": "{{warehouse_id}}"
+      },
+      "timeout_seconds": 3600
+    },
+    {
+      "task_key": "silver_articles",
+      "depends_on": [
+        {
+          "task_key": "bronze"
+        }
+      ],
+      "sql_task": {
+        "file": {
+          "path": "{{raiz}}/sql/silver/articles.sql",
+          "source": "WORKSPACE"
+        },
+        "warehouse_id": "{{warehouse_id}}"
+      },
+      "timeout_seconds": 3600
+    },
+    {
+      "task_key": "silver_customers",
+      "depends_on": [
+        {
+          "task_key": "silver_articles"
+        }
+      ],
+      "sql_task": {
+        "file": {
+          "path": "{{raiz}}/sql/silver/customers.sql",
+          "source": "WORKSPACE"
+        },
+        "warehouse_id": "{{warehouse_id}}"
+      },
+      "timeout_seconds": 3600
+    },
+    {
+      "task_key": "silver_transactions",
+      "depends_on": [
+        {
+          "task_key": "silver_customers"
+        }
+      ],
+      "sql_task": {
+        "file": {
+          "path": "{{raiz}}/sql/silver/transactions.sql",
+          "source": "WORKSPACE"
+        },
+        "warehouse_id": "{{warehouse_id}}"
+      },
+      "timeout_seconds": 3600
+    },
+    {
+      "task_key": "silver_conferencia",
+      "depends_on": [
+        {
+          "task_key": "silver_transactions"
+        }
+      ],
+      "sql_task": {
+        "file": {
+          "path": "{{raiz}}/sql/silver/conferencia.sql",
+          "source": "WORKSPACE"
+        },
+        "warehouse_id": "{{warehouse_id}}"
+      },
+      "timeout_seconds": 3600
+    },
+    {
+      "task_key": "painel_00_funcoes",
+      "depends_on": [
+        {
+          "task_key": "silver_conferencia"
+        }
+      ],
+      "sql_task": {
+        "file": {
+          "path": "{{raiz}}/sql/gold/metrics/00_funcoes.sql",
+          "source": "WORKSPACE"
+        },
+        "warehouse_id": "{{warehouse_id}}"
+      },
+      "timeout_seconds": 3600
+    },
+    {
+      "task_key": "painel_01_dim_periodo",
+      "depends_on": [
+        {
+          "task_key": "painel_00_funcoes"
+        }
+      ],
+      "sql_task": {
+        "file": {
+          "path": "{{raiz}}/sql/gold/metrics/01_dim_periodo.sql",
+          "source": "WORKSPACE"
+        },
+        "warehouse_id": "{{warehouse_id}}"
+      },
+      "timeout_seconds": 3600
+    },
+    {
+      "task_key": "painel_02_vendas_semana",
+      "depends_on": [
+        {
+          "task_key": "painel_01_dim_periodo"
+        }
+      ],
+      "sql_task": {
+        "file": {
+          "path": "{{raiz}}/sql/gold/metrics/02_vendas_semana.sql",
+          "source": "WORKSPACE"
+        },
+        "warehouse_id": "{{warehouse_id}}"
+      },
+      "timeout_seconds": 3600
+    },
+    {
+      "task_key": "painel_03_kpi_periodo",
+      "depends_on": [
+        {
+          "task_key": "painel_02_vendas_semana"
+        }
+      ],
+      "sql_task": {
+        "file": {
+          "path": "{{raiz}}/sql/gold/metrics/03_kpi_periodo.sql",
+          "source": "WORKSPACE"
+        },
+        "warehouse_id": "{{warehouse_id}}"
+      },
+      "timeout_seconds": 3600
+    },
+    {
+      "task_key": "painel_04_mix_departamento",
+      "depends_on": [
+        {
+          "task_key": "painel_03_kpi_periodo"
+        }
+      ],
+      "sql_task": {
+        "file": {
+          "path": "{{raiz}}/sql/gold/metrics/04_mix_departamento.sql",
+          "source": "WORKSPACE"
+        },
+        "warehouse_id": "{{warehouse_id}}"
+      },
+      "timeout_seconds": 3600
+    },
+    {
+      "task_key": "painel_05_preco_referencia_peca",
+      "depends_on": [
+        {
+          "task_key": "painel_04_mix_departamento"
+        }
+      ],
+      "sql_task": {
+        "file": {
+          "path": "{{raiz}}/sql/gold/metrics/05_preco_referencia_peca.sql",
+          "source": "WORKSPACE"
+        },
+        "warehouse_id": "{{warehouse_id}}"
+      },
+      "timeout_seconds": 3600
+    },
+    {
+      "task_key": "painel_06_preco_relativo",
+      "depends_on": [
+        {
+          "task_key": "painel_05_preco_referencia_peca"
+        }
+      ],
+      "sql_task": {
+        "file": {
+          "path": "{{raiz}}/sql/gold/metrics/06_preco_relativo.sql",
+          "source": "WORKSPACE"
+        },
+        "warehouse_id": "{{warehouse_id}}"
+      },
+      "timeout_seconds": 3600
+    },
+    {
+      "task_key": "painel_07_ciclo_vida_peca",
+      "depends_on": [
+        {
+          "task_key": "painel_06_preco_relativo"
+        }
+      ],
+      "sql_task": {
+        "file": {
+          "path": "{{raiz}}/sql/gold/metrics/07_ciclo_vida_peca.sql",
+          "source": "WORKSPACE"
+        },
+        "warehouse_id": "{{warehouse_id}}"
+      },
+      "timeout_seconds": 3600
+    },
+    {
+      "task_key": "painel_08_clientes_novos_recompra",
+      "depends_on": [
+        {
+          "task_key": "painel_07_ciclo_vida_peca"
+        }
+      ],
+      "sql_task": {
+        "file": {
+          "path": "{{raiz}}/sql/gold/metrics/08_clientes_novos_recompra.sql",
+          "source": "WORKSPACE"
+        },
+        "warehouse_id": "{{warehouse_id}}"
+      },
+      "timeout_seconds": 3600
+    },
+    {
+      "task_key": "painel_90_conferencia",
+      "depends_on": [
+        {
+          "task_key": "painel_08_clientes_novos_recompra"
+        }
+      ],
+      "sql_task": {
+        "file": {
+          "path": "{{raiz}}/sql/gold/metrics/90_conferencia.sql",
+          "source": "WORKSPACE"
+        },
+        "warehouse_id": "{{warehouse_id}}"
+      },
+      "timeout_seconds": 3600
+    },
+    {
+      "task_key": "rotulos",
+      "depends_on": [
+        {
+          "task_key": "painel_90_conferencia"
+        }
+      ],
+      "sql_task": {
+        "file": {
+          "path": "{{raiz}}/sql/gold/01_rotulos.sql",
+          "source": "WORKSPACE"
+        },
+        "warehouse_id": "{{warehouse_id}}"
+      },
+      "timeout_seconds": 3600
+    },
+    {
+      "task_key": "candidatos",
+      "depends_on": [
+        {
+          "task_key": "rotulos"
+        }
+      ],
+      "sql_task": {
+        "file": {
+          "path": "{{raiz}}/sql/gold/02_candidatos.sql",
+          "source": "WORKSPACE"
+        },
+        "warehouse_id": "{{warehouse_id}}"
+      },
+      "timeout_seconds": 3600
+    },
+    {
+      "task_key": "listas_o0",
+      "depends_on": [
+        {
+          "task_key": "candidatos"
+        }
+      ],
+      "sql_task": {
+        "file": {
+          "path": "{{raiz}}/sql/gold/03_listas.sql",
+          "source": "WORKSPACE"
+        },
+        "warehouse_id": "{{warehouse_id}}"
+      },
+      "timeout_seconds": 3600
+    },
+    {
+      "task_key": "features_o1",
+      "depends_on": [
+        {
+          "task_key": "listas_o0"
+        }
+      ],
+      "sql_task": {
+        "file": {
+          "path": "{{raiz}}/sql/gold/o1/01_features.sql",
+          "source": "WORKSPACE"
+        },
+        "warehouse_id": "{{warehouse_id}}"
+      },
+      "timeout_seconds": 3600
+    },
+    {
+      "task_key": "validar_hibrido_o1",
+      "depends_on": [
+        {
+          "task_key": "features_o1"
+        }
+      ],
+      "notebook_task": {
+        "notebook_path": "{{raiz}}/notebooks/04_recomendacao/validar_hibrido_o1"
+      },
+      "timeout_seconds": 3600
+    },
+    {
+      "task_key": "treinar_o1",
+      "depends_on": [
+        {
+          "task_key": "features_o1"
+        }
+      ],
+      "notebook_task": {
+        "notebook_path": "{{raiz}}/notebooks/04_recomendacao/treinar_o1"
+      },
+      "timeout_seconds": 3600
+    },
+    {
+      "task_key": "listas_o1",
+      "depends_on": [
+        {
+          "task_key": "treinar_o1"
+        }
+      ],
+      "sql_task": {
+        "file": {
+          "path": "{{raiz}}/sql/gold/o1/02_listas_o1.sql",
+          "source": "WORKSPACE"
+        },
+        "warehouse_id": "{{warehouse_id}}"
+      },
+      "timeout_seconds": 3600
+    },
+    {
+      "task_key": "avaliacao",
+      "depends_on": [
+        {
+          "task_key": "listas_o1"
+        }
+      ],
+      "sql_task": {
+        "file": {
+          "path": "{{raiz}}/sql/gold/04_avaliacao.sql",
+          "source": "WORKSPACE"
+        },
+        "warehouse_id": "{{warehouse_id}}"
+      },
+      "timeout_seconds": 3600
+    },
+    {
+      "task_key": "bootstrap",
+      "depends_on": [
+        {
+          "task_key": "avaliacao"
+        }
+      ],
+      "sql_task": {
+        "file": {
+          "path": "{{raiz}}/sql/gold/05_bootstrap.sql",
+          "source": "WORKSPACE"
+        },
+        "warehouse_id": "{{warehouse_id}}"
+      },
+      "timeout_seconds": 3600
+    },
+    {
+      "task_key": "registrar_mlflow_fase4",
+      "depends_on": [
+        {
+          "task_key": "bootstrap"
+        }
+      ],
+      "notebook_task": {
+        "notebook_path": "{{raiz}}/notebooks/04_recomendacao/registrar_mlflow"
+      },
+      "timeout_seconds": 3600
+    },
+    {
+      "task_key": "registrar_mlflow_o1",
+      "depends_on": [
+        {
+          "task_key": "bootstrap"
+        }
+      ],
+      "notebook_task": {
+        "notebook_path": "{{raiz}}/notebooks/04_recomendacao/registrar_o1"
+      },
+      "timeout_seconds": 3600
+    }
+  ]
+}

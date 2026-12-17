@@ -18,6 +18,7 @@ a { color: var(--link); }
 .topbar { display: flex; align-items: baseline; gap: 8px 16px; flex-wrap: wrap; }
 .topbar__titulo { margin: 0; font-size: 22px; font-weight: var(--fw-strong); }
 .topbar__periodo { color: var(--text-muted); font-size: var(--fs-small); }
+.topbar__link { margin-left: auto; font-size: var(--fs-small); font-weight: var(--fw-strong); }
 .abas { display: flex; gap: 4px; flex-wrap: wrap; border-bottom: 1px solid var(--border); }
 .aba {
   border: 0; background: none; padding: 10px 14px; cursor: pointer;
@@ -70,6 +71,8 @@ a { color: var(--link); }
 
 /* Texto da metodologia */
 .texto { max-width: 860px; }
+.texto--largo { max-width: none; }
+.texto ol, .texto ul { padding-left: 20px; margin: 6px 0; }
 .texto h2 { font-size: var(--fs-title); margin: 20px 0 6px; }
 .texto h2:first-child { margin-top: 0; }
 .texto p, .texto li { color: var(--text-secondary); }
